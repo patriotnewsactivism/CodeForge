@@ -12,9 +12,10 @@ import { v } from "convex/values";
 import { action, mutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { api } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
 
 interface CanaryConfig {
-  projectId: v.id("projects");
+  projectId: Id<"projects">;
   targetUrl: string;       // production URL to monitor
   healthCheckPath: string; // e.g., "/api/health"
   stages: number[];        // e.g., [5, 25, 50, 100] — percentage stages
