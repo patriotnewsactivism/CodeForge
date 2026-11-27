@@ -6,9 +6,9 @@
  * Track AI spending per model, per mission, and over time.
  * Visual breakdown with bar charts.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {

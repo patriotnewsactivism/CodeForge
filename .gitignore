@@ -10,7 +10,6 @@ dist/
 .env.*.local
 
 # Convex generated files
-convex/_generated/
 
 # IDE
 .vscode/
@@ -31,3 +30,6 @@ bun.lockb
 tmp/
 test-results/
 playwright-report/
+# Local backend state
+backend/data/
+backend/.build/

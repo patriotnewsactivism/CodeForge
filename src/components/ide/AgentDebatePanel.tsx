@@ -13,9 +13,9 @@
  * This is a visualization component that shows agent-to-agent
  * communication happening on the backend (agentMessages table).
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";

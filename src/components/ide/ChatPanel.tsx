@@ -9,9 +9,9 @@
  *
  * Shows mission status inline when agents are working.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useMutation, useAction, useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useMutation, useAction, useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";

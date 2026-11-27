@@ -17,9 +17,9 @@
 
 // src/components/ide/ScreenshotToCode.tsx
 import { useState, useRef, useCallback, useEffect } from "react";
-import { useAction } from "convex/react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
+import { useAction } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

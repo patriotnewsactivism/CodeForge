@@ -7,7 +7,7 @@
  * Features: syntax highlighting, autocomplete, minimap, diff view,
  * multi-cursor, bracket matching, keyboard shortcuts.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { useState, useEffect, useCallback, useRef } from "react";
 import Editor, { DiffEditor, loader } from "@monaco-editor/react";
 import type { editor as monacoEditor } from "monaco-editor";

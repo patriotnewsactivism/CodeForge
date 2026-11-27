@@ -7,7 +7,7 @@
  * Captures console errors and reports them back for auto-fix.
  * Viewport switching for responsive testing.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

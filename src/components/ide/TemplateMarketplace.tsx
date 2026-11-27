@@ -6,9 +6,9 @@
  * Browse and start from pre-built templates.
  * Templates are defined in-code and scaffold full projects.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

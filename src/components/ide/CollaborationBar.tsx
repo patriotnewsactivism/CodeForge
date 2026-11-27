@@ -6,7 +6,7 @@
  * Shows active collaborators / share link.
  * Generates a shareable URL for the project.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";

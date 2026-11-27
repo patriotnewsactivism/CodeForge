@@ -10,9 +10,9 @@
  * - Chat sidebar for pair programming
  * - Session recording / replay
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery, useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery, useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";

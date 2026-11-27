@@ -21,9 +21,9 @@
 
 // src/components/ide/OneClickTemplates.tsx
 import { useState } from "react";
-import { useMutation, useAction } from "convex/react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
+import { useMutation, useAction } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

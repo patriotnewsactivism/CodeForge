@@ -6,9 +6,9 @@
  * Manage project environment variables.
  * Stored as a special `.env` file in the project.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery, useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery, useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

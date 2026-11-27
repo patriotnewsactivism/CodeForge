@@ -6,7 +6,7 @@
  * Ctrl+K / Cmd+K opens a searchable command palette.
  * Actions: file search, panel toggles, AI prompts, navigation.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import {

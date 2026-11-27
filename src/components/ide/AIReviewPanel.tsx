@@ -6,9 +6,9 @@
  * AI-powered code review with inline annotations.
  * Reviews current file for: bugs, performance, security, best practices.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery, useAction } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery, useAction } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

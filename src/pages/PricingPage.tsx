@@ -11,8 +11,8 @@
  * - Stripe checkout integration (ready)
  */
 import { useState, useEffect } from "react";
-import { useQuery, useMutation, useAction } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import { useQuery, useMutation, useAction } from "@/lib/backend/react";
+import { api } from "../../backend/functions/_generated/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

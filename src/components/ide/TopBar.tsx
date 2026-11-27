@@ -8,7 +8,7 @@
  *  - Panel toggle buttons
  *  - Command palette, Deploy, Env, Templates, GitHub, Export
  */
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,8 +28,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
-import { useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import { useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
@@ -75,7 +75,7 @@ import {
   Crown,
   Palette,
 } from "lucide-react";
-import { useAuthActions } from "@convex-dev/auth/react";
+import { useAuthActions } from "@/lib/backend/auth-react";
 import { GitHubConnectDialog } from "./GitHubConnectDialog";
 import { ImportRepoDialog } from "./ImportRepoDialog";
 import { ExportButton } from "./ExportButton";

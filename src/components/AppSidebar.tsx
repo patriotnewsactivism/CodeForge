@@ -1,10 +1,10 @@
-import { useAuthActions } from "@convex-dev/auth/react";
-import { useQuery } from "convex/react";
+import { useAuthActions } from "@/lib/backend/auth-react";
+import { useQuery } from "@/lib/backend/react";
 import { LayoutDashboard, LogOut, Moon, Settings, Sun } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "@/contexts/ThemeContext";
 import { APP_NAME } from "@/lib/constants";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../backend/functions/_generated/api";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import {
   DropdownMenu,

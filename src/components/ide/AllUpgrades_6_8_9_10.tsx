@@ -81,9 +81,9 @@ export const getTopMemories = internalQuery({
 
 // src/components/ide/RollbackTimeline.tsx
 import { useState } from "react";
-import { useQuery, useAction, useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
+import { useQuery, useAction, useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -289,7 +289,7 @@ export function RollbackTimeline({ projectId, onClose }: RollbackTimelineProps) 
 
 // src/components/ide/AdaptivePromptLibrary.tsx
 import { useState as useState9, useEffect as useEffect9 } from "react";
-import { useQuery as useQuery9, useMutation as useMutation9 } from "convex/react";
+import { useQuery as useQuery9, useMutation as useMutation9 } from "@/lib/backend/react";
 
 interface AdaptivePromptLibraryProps {
   projectId: Id<"projects"> | null;

@@ -6,9 +6,9 @@
  * Timelapse replay of a mission — watch agents build in fast-forward.
  * Shows tool calls, file changes, and agent spawns chronologically.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
