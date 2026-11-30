@@ -1,0 +1,6 @@
+node_modules
+dist
+.git
+backend/.build
+backend/data
+*.log

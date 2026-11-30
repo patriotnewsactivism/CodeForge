@@ -341,14 +341,16 @@ server.on("error", (error) => {
   throw error;
 });
 
-server.listen(PORT, "127.0.0.1", () => {
+// BACKEND_HOST lets the Docker deployment bind 0.0.0.0; local dev keeps 127.0.0.1.
+const HOST = process.env.BACKEND_HOST || "127.0.0.1";
+server.listen(PORT, HOST, () => {
   try {
     fs.mkdirSync(path.dirname(PID_FILE), { recursive: true });
     fs.writeFileSync(PID_FILE, String(process.pid));
   } catch {
     // pid file is only used to stop a stale process on restart
   }
-  console.log(`[backend] listening on http://127.0.0.1:${PORT}`);
+  console.log(`[backend] listening on http://${HOST}:${PORT}`);
 });
 
 // Rebuild the function registry when backend modules change (dev loop).
