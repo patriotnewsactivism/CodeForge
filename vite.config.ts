@@ -66,7 +66,6 @@ export default defineConfig({
         manualChunks: {
           "monaco": ["@monaco-editor/react"],
           "ui": ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-popover", "@radix-ui/react-select", "@radix-ui/react-switch", "@radix-ui/react-tabs", "@radix-ui/react-tooltip"],
-          "convex": ["convex/react", "convex/browser"],
           "charts": ["recharts"],
           "motion": ["framer-motion"],
         },
