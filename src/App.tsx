@@ -8,6 +8,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { LandingPage, LoginPage, SignupPage } from "./pages";
 import IDEPage from "./pages/IDEPage";
 import { PricingPage } from "./pages/PricingPage";
+import SwarmPage from "./pages/SwarmPage";
 
 function PricingPageWrapper() {
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/ide" element={<IDEPage />} />
+            <Route path="/swarm" element={<SwarmPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

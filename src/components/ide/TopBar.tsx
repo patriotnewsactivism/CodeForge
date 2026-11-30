@@ -465,6 +465,12 @@ export function TopBar({
         {githubConnected ? "Import" : "GitHub"}
       </Button>
 
+      {/* Swarm dashboard */}
+      <Button variant="ghost" size="sm" className="h-7 text-xs gap-1 text-emerald-300/80 hover:text-emerald-200"
+        onClick={() => navigate("/swarm")}>
+        <Users className="h-3.5 w-3.5" /> Swarm
+      </Button>
+
       {/* Deploy */}
       <Button variant="ghost" size="sm" className="h-7 text-xs gap-1 text-white/40 hover:text-white/60"
         onClick={() => setShowDeploy(true)}>

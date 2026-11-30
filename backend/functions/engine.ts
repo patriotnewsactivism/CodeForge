@@ -15,6 +15,7 @@ import { action, internalAction, internalMutation, internalQuery, mutation, quer
 import { api, internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { localToolCompletion } from "../runtime/local-model.js";
+import { DEFAULT_MODEL_ID, resolveModelConfig } from "../runtime/providers.js";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -22,6 +23,7 @@ declare const process: { env: Record<string, string | undefined> };
 interface ModelConfig {
   id: string;
   model: string;
+  provider: string;
   endpoint: () => string;
   apiKey: () => string;
   inputCostPer1M: number;
@@ -30,40 +32,10 @@ interface ModelConfig {
   maxIterations: number;
 }
 
-const MODELS: ModelConfig[] = [
-  {
-    id: "grok-4.1-fast",
-    model: "grok-4-1-fast-reasoning",
-    endpoint: () => process.env.GROK_ENDPOINT || "",
-    apiKey: () => process.env.GROK_API_KEY || "",
-    inputCostPer1M: 0.2,
-    outputCostPer1M: 0.5,
-    role: "lead",
-    maxIterations: 15,
-  },
-  {
-    id: "deepseek-v3.2",
-    model: "DeepSeek-V3-0324",
-    endpoint: () => process.env.DEEPSEEK_ENDPOINT || "",
-    apiKey: () => process.env.DEEPSEEK_API_KEY || "",
-    inputCostPer1M: 0.28,
-    outputCostPer1M: 0.42,
-    role: "coder",
-    maxIterations: 20,
-  },
-  {
-    id: "kimi-k2.6",
-    model: "Kimi-K2.6",
-    endpoint: () => process.env.KIMI_ENDPOINT || "",
-    apiKey: () => process.env.KIMI_API_KEY || "",
-    inputCostPer1M: 0.15,
-    outputCostPer1M: 0.35,
-    role: "worker",
-    maxIterations: 12,
-  },
-];
-
-const getModel = (id: string) => MODELS.find((m) => m.id === id) || MODELS[0];
+// Model ids resolve through the provider registry: the legacy hosted
+// endpoints keep working, and `openrouter:<model>` / `kilo:<model>` run any
+// gateway model. With no key configured the offline model answers instead.
+const getModel = (id: string): ModelConfig => resolveModelConfig(id);
 const MAX_DEPTH = 4;
 const MAX_AGENTS_PER_MISSION = 25;
 
@@ -175,8 +147,7 @@ const AGENT_TOOLS = [
           description: { type: "string", description: "Detailed description of what the child should do" },
           model: {
             type: "string",
-            enum: ["deepseek-v3.2", "grok-4.1-fast", "kimi-k2.6"],
-            description: "AI model to use (deepseek for coding, grok for complex reasoning, kimi for quick tasks)",
+            description: "Model id for the child agent, e.g. 'openrouter:anthropic/claude-sonnet-4.5', 'kilo:x-ai/grok-code-fast-1' or 'deepseek-v3.2'. Omit to inherit yours.",
           },
         },
         required: ["role", "title", "description"],
@@ -236,7 +207,7 @@ Rules:
 - ALWAYS start by reading existing files with list_files and read_file to understand the codebase
 - Break complex tasks into focused sub-tasks, each assigned to a specialist agent via spawn_agent
 - For simple requests (< 3 files), do the work yourself instead of spawning agents
-- Assign the right model: deepseek-v3.2 for coding, grok-4.1-fast for architecture/complex logic, kimi-k2.6 for quick tasks
+- Pass a model id to spawn_agent when a sub-task needs a different model; omit it to inherit yours
 - After spawning agents, call complete_task — children run in parallel
 - Always create COMPLETE, WORKING files — never placeholders or TODOs`,
 
@@ -400,14 +371,15 @@ async function executeTool(args: ToolCallArgs): Promise<string> {
       if (depth + 1 > MAX_DEPTH) {
         return `Error: Max agent depth reached (${MAX_DEPTH}). Do this task yourself instead.`;
       }
-      // Create child agent
+      // Create child agent — inherit the parent's model unless one was chosen
+      const parent = await ctx.runQuery(internal.engine.getAgentRun, { agentRunId });
       const childId = await ctx.runMutation(internal.engine.createAgentRun, {
         missionId, projectId,
         parentAgentId: agentRunId,
         role: role || "coder",
         title,
         description,
-        model: model || "deepseek-v3.2",
+        model: model || (parent as any)?.model || DEFAULT_MODEL_ID,
         depth: depth + 1,
       });
       // Schedule child to run
@@ -764,7 +736,9 @@ export const launchMission = internalAction({
     // Determine if this needs an orchestrator or a single agent
     const isComplex = prompt.length > 200 || /build|create|implement|full|app|system|feature/i.test(prompt);
     const role = isComplex ? "orchestrator" : "coder";
-    const agentModel = isComplex ? "grok-4.1-fast" : (model || "deepseek-v3.2");
+    // The model chosen in the dashboard/chat drives the mission; without one
+    // the offline-capable default is used.
+    const agentModel = model || DEFAULT_MODEL_ID;
 
     const agentRunId = await ctx.runMutation(internal.engine.createAgentRun, {
       missionId, projectId,
