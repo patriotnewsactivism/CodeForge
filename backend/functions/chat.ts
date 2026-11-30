@@ -13,6 +13,7 @@ import { v } from "convex/values";
 import { action, mutation, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
+import { localText } from "../runtime/local-model.js";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -337,7 +338,12 @@ async function simpleChat(message: string, modelId: string): Promise<string> {
   const endpoint = config.endpoint();
   const apiKey = config.apiKey();
 
-  if (!endpoint || !apiKey) return "AI model not configured. Check environment variables.";
+  if (!endpoint || !apiKey) {
+    return localText({
+      system: "You are CodeForge AI — an expert coding assistant. Be concise and helpful.",
+      user: message,
+    });
+  }
 
   try {
     const resp = await fetch(endpoint, {

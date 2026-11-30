@@ -14,6 +14,7 @@ import { v } from "convex/values";
 import { action, internalAction, internalMutation, internalQuery, mutation, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
+import { localToolCompletion } from "../runtime/local-model.js";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -467,7 +468,9 @@ async function callAIWithTools(
   const apiKey = modelConfig.apiKey();
 
   if (!endpoint || !apiKey) {
-    throw new Error(`Model ${modelConfig.id} not configured — missing endpoint or API key`);
+    // No hosted provider configured (the normal sandbox state) — the offline
+    // model answers so agents still run their tool loop end to end.
+    return localToolCompletion({ messages, tools });
   }
 
   const body: Record<string, any> = {

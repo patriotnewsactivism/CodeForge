@@ -28,6 +28,7 @@ import {
   query,
 } from "./_generated/server";
 import { internal, api } from "./_generated/api";
+import { localText } from "../runtime/local-model.js";
 import type { Id } from "./_generated/dataModel";
 
 declare const process: { env: Record<string, string | undefined> };
@@ -212,14 +213,20 @@ export const runRetrospective = internalAction({
     const apiKey =
       process.env.DEEPSEEK_API_KEY || process.env.GROK_API_KEY || "";
 
-    if (!endpoint || !apiKey) return;
-
     const thoughtSummary = thoughts
       .slice(0, 20)
       .map((t: any) => `[${t.role}] ${t.content?.slice(0, 200)}`)
       .join("\n");
 
     try {
+      let content = "";
+      if (!endpoint || !apiKey) {
+        // No hosted provider configured — the offline model writes the retrospective.
+        content = localText({
+          system: "Retrospective Analyst: respond in JSON with wins, issues, keyLearning, patterns, avoidNext.",
+          user: `Mission prompt: "${mission.prompt}"\nStatus: ${mission.status}`,
+        });
+      } else {
       const resp = await fetch(endpoint, {
         method: "POST",
         headers: {
@@ -255,7 +262,8 @@ Respond in this JSON format:
       if (!resp.ok) return;
 
       const data = await resp.json();
-      const content = data.choices?.[0]?.message?.content || "";
+      content = data.choices?.[0]?.message?.content || "";
+      }
 
       // Try to parse JSON response
       let retro: any = {};
