@@ -9,7 +9,8 @@
  */
 import { v } from "convex/values";
 import { action, mutation, query, internalMutation } from "./_generated/server";
-import { internal } from "./_generated/api";
+import { api, internal } from "./_generated/api";
+import { runLocalShell } from "../runtime/local-shell.js";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -122,9 +123,38 @@ export const execute = action({
     const e2bKey = process.env.E2B_API_KEY;
 
     if (!e2bKey) {
-      const builtIn = runBuiltIn(command);
+      // No cloud sandbox configured — run the command in a local workspace that
+      // mirrors the project's files, so generated tests and scripts run live.
+      const files = await ctx.runQuery(api.files.listWithContent, { projectId });
+      const result = await runLocalShell({
+        projectId: String(projectId),
+        files,
+        command,
+      });
+
+      const localLines: { text: string; type: string }[] = [];
+      if (result.stdout) {
+        result.stdout.split("\n").filter(Boolean).forEach((line: string) => {
+          localLines.push({ text: line, type: "info" });
+        });
+      }
+      if (result.stderr) {
+        result.stderr.split("\n").filter(Boolean).forEach((line: string) => {
+          localLines.push({ text: line, type: result.exitCode !== 0 ? "error" : "warn" });
+        });
+      }
+      if (result.timedOut) {
+        localLines.push({ text: "[timed out after 20s]", type: "error" });
+      }
+      if (localLines.length === 0) {
+        localLines.push({
+          text: result.exitCode === 0 ? "[completed successfully]" : "[exit code " + result.exitCode + "]",
+          type: result.exitCode === 0 ? "success" : "error",
+        });
+      }
+
       await ctx.runMutation(internal.terminal.writeOutput, {
-        projectId, terminalId, lines: builtIn, done: true, append: true,
+        projectId, terminalId, lines: localLines, done: true, append: true,
       });
       return;
     }
@@ -205,17 +235,3 @@ async function runInSandbox(
   return { stdout: data.stdout || "", stderr: data.stderr || "", exitCode: data.exitCode ?? 0 };
 }
 
-function runBuiltIn(command: string): { text: string; type: string }[] {
-  const cmd = command.trim();
-  if (cmd === "pwd") return [{ text: "/workspace", type: "info" }];
-  if (cmd === "whoami") return [{ text: "codeforge-agent", type: "info" }];
-  if (cmd === "date") return [{ text: new Date().toString(), type: "info" }];
-  if (cmd === "node --version" || cmd === "node -v") return [{ text: "v20.11.0", type: "info" }];
-  if (cmd === "npm --version" || cmd === "npm -v") return [{ text: "10.2.4", type: "info" }];
-  if (cmd.startsWith("echo ")) return [{ text: cmd.slice(5).replace(/['"]/g, ""), type: "info" }];
-  return [
-    { text: "Live shell requires E2B_API_KEY in Convex environment variables.", type: "warn" },
-    { text: "Free tier available at https://e2b.dev (100 hrs/month)", type: "info" },
-    { text: "Add E2B_API_KEY to: Convex Dashboard → Settings → Environment Variables", type: "info" },
-  ];
-}

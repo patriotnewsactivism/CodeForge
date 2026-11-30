@@ -12,6 +12,7 @@ import { v } from "convex/values";
 import { action, mutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { api } from "./_generated/api";
+import { localText } from "../runtime/local-model.js";
 
 interface ForensicReport {
   rootCause: string;
@@ -39,16 +40,8 @@ async function callAI(prompt: string, systemMsg: string): Promise<string> {
   const apiKey = config.key();
 
   if (!endpoint || !apiKey) {
-    return JSON.stringify({
-      rootCause: "Unable to analyze — AI service not configured.",
-      confidence: 0,
-      affectedFiles: [],
-      category: "unknown",
-      severity: "medium",
-      traceBack: [],
-      suggestedCommands: [],
-      preventionTips: [],
-    });
+    // No hosted provider configured — the offline model answers instead.
+    return localText({ system: systemMsg, user: prompt });
   }
 
   try {

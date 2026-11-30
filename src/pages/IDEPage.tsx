@@ -10,9 +10,9 @@
  * Desktop: FileTree | Editor(+Preview) | Suggestions | Chat | AgentActivity/Git
  * Mobile: Bottom tab navigation between panels.
  */
-import { useQuery, useMutation, useAction } from "convex/react";
-import { api } from "../../convex/_generated/api";
-import type { Id } from "../../convex/_generated/dataModel";
+import { useQuery, useMutation, useAction } from "@/lib/backend/react";
+import { api } from "../../backend/functions/_generated/api";
+import type { Id } from "../../backend/functions/_generated/dataModel";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { FileTree } from "@/components/ide/FileTree";
 import { CodeEditor } from "@/components/ide/CodeEditor";

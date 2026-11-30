@@ -10,6 +10,7 @@
  */
 
 import { v } from "convex/values";
+import { localText } from "../runtime/local-model.js";
 import { action, mutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { api } from "./_generated/api";
@@ -65,8 +66,8 @@ async function callAI(prompt: string, systemMsg: string, model?: string): Promis
   const apiKey = config.key();
 
   if (!endpoint || !apiKey) {
-    // Fallback: return a reasonable default if no AI is configured
-    return `Unable to reach AI service for: ${systemMsg}`;
+    // No hosted provider configured — the offline model answers instead.
+    return localText({ system: systemMsg, user: prompt });
   }
 
   try {

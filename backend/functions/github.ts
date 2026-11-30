@@ -556,7 +556,7 @@ export const createPullRequest = action({
 // ─── Create Pull Request ─────────────────────────────────────────
 // Ported from autonomous-coder's delivery.ts — creates a branch,
 // commits files, and opens a PR on GitHub.
-export const createPullRequest = action({
+export const createPullRequestWithFiles = action({
   args: {
     repo: v.string(), // "owner/repo"
     branchName: v.string(),

@@ -11,9 +11,9 @@
  * - Performance optimize
  * - One-click apply
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useAction, useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useAction, useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";

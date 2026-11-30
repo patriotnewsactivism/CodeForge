@@ -6,9 +6,9 @@
  * Push/Pull from GitHub. Shows branches, mission history.
  * Full two-way sync with commit messages and conflict detection.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery, useAction } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery, useAction } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

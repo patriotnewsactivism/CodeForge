@@ -10,9 +10,9 @@
  * - Auto-launches a mission to build the app
  * - Shows progress as agents scaffold files
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";

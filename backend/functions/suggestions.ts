@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { action, mutation, query } from "./_generated/server";
 import { api } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
+import { localText } from "../runtime/local-model.js";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -163,34 +164,43 @@ Return ONLY valid JSON array, no markdown, no explanation.`;
       process.env.DEEPSEEK_ENDPOINT || DEFAULTS.DEEPSEEK_ENDPOINT;
     const apiKey = process.env.DEEPSEEK_API_KEY || DEFAULTS.DEEPSEEK_API_KEY;
 
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: "DeepSeek-V3-0324",
-        messages: [
-          { role: "system", content: systemPrompt },
-          {
-            role: "user",
-            content: `Here are my project files:\n\n${fileSummary}`,
-          },
-        ],
-        max_tokens: 4096,
-        temperature: 0.5,
-      }),
-    });
+    let content = "[]";
+    if (!endpoint || !apiKey) {
+      // No hosted provider configured — the offline model answers instead.
+      content = localText({
+        system: systemPrompt,
+        user: `Here are my project files:\n\n${fileSummary}`,
+      });
+    } else {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: "DeepSeek-V3-0324",
+          messages: [
+            { role: "system", content: systemPrompt },
+            {
+              role: "user",
+              content: `Here are my project files:\n\n${fileSummary}`,
+            },
+          ],
+          max_tokens: 4096,
+          temperature: 0.5,
+        }),
+      });
 
-    if (!response.ok) {
-      throw new Error(`AI error: ${response.status}`);
+      if (!response.ok) {
+        throw new Error(`AI error: ${response.status}`);
+      }
+
+      const data = (await response.json()) as {
+        choices: Array<{ message: { content: string } }>;
+      };
+      content = data.choices[0]?.message?.content || "[]";
     }
-
-    const data = (await response.json()) as {
-      choices: Array<{ message: { content: string } }>;
-    };
-    const content = data.choices[0]?.message?.content || "[]";
 
     // Parse JSON from response (handle markdown code blocks)
     let jsonStr = content.trim();

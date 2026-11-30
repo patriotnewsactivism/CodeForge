@@ -13,6 +13,8 @@ import { v } from "convex/values";
 import { action, mutation, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
+import { localText } from "../runtime/local-model.js";
+import { resolveModelConfig } from "../runtime/providers.js";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -315,29 +317,17 @@ function detectCodeIntent(message: string): boolean {
 }
 
 async function simpleChat(message: string, modelId: string): Promise<string> {
-  const models: Record<string, { model: string; endpoint: () => string; apiKey: () => string }> = {
-    "deepseek-v3.2": {
-      model: "DeepSeek-V3-0324",
-      endpoint: () => process.env.DEEPSEEK_ENDPOINT || "",
-      apiKey: () => process.env.DEEPSEEK_API_KEY || "",
-    },
-    "grok-4.1-fast": {
-      model: "grok-4-1-fast-reasoning",
-      endpoint: () => process.env.GROK_ENDPOINT || "",
-      apiKey: () => process.env.GROK_API_KEY || "",
-    },
-    "kimi-k2.6": {
-      model: "Kimi-K2.6",
-      endpoint: () => process.env.KIMI_ENDPOINT || "",
-      apiKey: () => process.env.KIMI_API_KEY || "",
-    },
-  };
-
-  const config = models[modelId] || models["deepseek-v3.2"];
+  // Resolves legacy endpoints plus OpenRouter / Kilo gateway model ids.
+  const config = resolveModelConfig(modelId);
   const endpoint = config.endpoint();
   const apiKey = config.apiKey();
 
-  if (!endpoint || !apiKey) return "AI model not configured. Check environment variables.";
+  if (!endpoint || !apiKey) {
+    return localText({
+      system: "You are CodeForge AI — an expert coding assistant. Be concise and helpful.",
+      user: message,
+    });
+  }
 
   try {
     const resp = await fetch(endpoint, {

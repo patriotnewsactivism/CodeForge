@@ -1,4 +1,4 @@
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { Badge } from "@/components/ui/badge";
 import { DollarSign, Zap, ArrowUpDown } from "lucide-react";
 

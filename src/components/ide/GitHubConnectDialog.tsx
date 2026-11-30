@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useAction } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import { useAction } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import {
   Dialog,
   DialogContent,

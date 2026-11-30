@@ -9,9 +9,9 @@
  *
  * Shows mission status inline when agents are working.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useMutation, useAction, useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useMutation, useAction, useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -72,6 +72,9 @@ const MODELS = [
   { id: "deepseek-v3.2", name: "DeepSeek V3.2", icon: Zap, color: "text-emerald-400", desc: "Fast coder" },
   { id: "grok-4.1-fast", name: "Grok 4.1 Fast", icon: Brain, color: "text-amber-400", desc: "Deep reasoning" },
   { id: "kimi-k2.6", name: "Kimi K2.6", icon: Sparkles, color: "text-purple-400", desc: "Quick tasks" },
+  { id: "openrouter:deepseek/deepseek-r1:free", name: "DeepSeek R1 · OpenRouter free", icon: Sparkles, color: "text-cyan-400", desc: "Free on OpenRouter" },
+  { id: "kilo:x-ai/grok-code-fast-1", name: "Grok Code Fast · Kilo", icon: Zap, color: "text-orange-400", desc: "Free on Kilo" },
+  { id: "kilo:minimax/minimax-m2.7", name: "MiniMax M2.7 · Kilo", icon: Brain, color: "text-pink-400", desc: "Free on Kilo" },
 ];
 
 // ─── Markdown Renderer ──────────────────────────────────────────

@@ -10,9 +10,9 @@
  * - Branch status indicators
  */
 import { useState } from "react";
-import { useAction, useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
+import { useAction, useQuery } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

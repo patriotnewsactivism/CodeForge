@@ -6,9 +6,9 @@
  * Multiple files side by side in a resizable split view.
  * Each pane is a full Monaco editor.
  */
-import type { Id } from "../../../convex/_generated/dataModel";
-import { useQuery, useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
+import { useQuery, useMutation } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { useState, useCallback } from "react";
 import { CodeEditor } from "./CodeEditor";
 import {

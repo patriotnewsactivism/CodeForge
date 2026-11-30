@@ -10,10 +10,10 @@
  * - Provides specific fix suggestions with before/after
  * - Categories: Readability, Performance, Security, Maintainability
  */
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Id } from "../../../backend/functions/_generated/dataModel";
 import { useState, useMemo, useCallback } from "react";
-import { useAction } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import { useAction } from "@/lib/backend/react";
+import { api } from "../../../backend/functions/_generated/api";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import {
